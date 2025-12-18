@@ -260,14 +260,19 @@ case "${host}" in
 	SOURCES="ffi.c elfbsd.S"
 	;;
 
+  wasm32-*-wasi*)
+	TARGET=wasm32; TARGETDIR=wasm
+	SOURCES="ffi_raw.c"
+	;;
+
   wasm32-*-*)
 	TARGET=wasm32; TARGETDIR=wasm
-	SOURCES="ffi.c"
+	SOURCES="ffi_emscripten.c"
 	;;
 
   wasm64-*-*)
 	TARGET=wasm64; TARGETDIR=wasm
-	SOURCES="ffi.c"
+	SOURCES="ffi_emscripten.c"
 	;;
 
   xtensa*-*)
